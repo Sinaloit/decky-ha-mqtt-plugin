@@ -447,7 +447,7 @@ actions:
                 entity_id: !input tv_player
                 state: "off"
               - condition: not
-                - conditions: state
+                - condition: state
                   entity_id: !input tv_player
                   attribute: source
                   state: !input tv_source
