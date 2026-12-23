@@ -446,10 +446,11 @@ actions:
               - condition: state
                 entity_id: !input tv_player
                 state: "off"
-              - condition: state
-                entity_id: !input tv_player
-                attribute: source
-                state: !input tv_source
+              - condition: not
+                - conditions: state
+                  entity_id: !input tv_player
+                  attribute: source
+                  state: !input tv_source
         sequence:
           - action: media_player.select_source
             target:
